@@ -20,17 +20,17 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env with your GROQ_API_KEY
 
-# 3. Run
-python app.py  # Streamlit, opens in browser
+# 3. Run the API (the frontend in frontend/ is served by FastAPI)
+uvicorn backend.main:app --port 7860
 ```
 
 Or with Docker:
 ```bash
 docker build -t pdf-chat-rag .
-docker run -p 8000:8000 -e GROQ_API_KEY=your_key pdf-chat-rag
+docker run -p 7860:7860 -e GROQ_API_KEY=your_key pdf-chat-rag
 ```
 
-PDFs go in `uploads/`. Streamlit UI at `http://localhost:8000`.
+Uploads go to `uploads/`. Open `http://localhost:7860` for the UI.
 
 ## Stack
 
@@ -40,7 +40,7 @@ PDFs go in `uploads/`. Streamlit UI at `http://localhost:8000`.
 | Embeddings | sentence-transformers (all-MiniLM-L6-v2) |
 | Vector DB | ChromaDB |
 | LLM | Groq (Llama 3 8B) |
-| Frontend | Streamlit |
+| Frontend | Static HTML/JavaScript, served by FastAPI |
 | API | FastAPI + SSE streaming |
 
 ## Features
