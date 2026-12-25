@@ -8,7 +8,11 @@
 
 Upload a PDF, ask questions about it. Built this because I kept re-reading long PDFs for class.
 
-**PyMuPDF** pulls the text, **sentence-transformers + ChromaDB** find the relevant bits, **Groq Llama 3** writes the answer. Streaming + you can delete docs without restarting.
+**PyMuPDF** pulls the text, **sentence-transformers + ChromaDB** find the relevant bits, **Groq** writes the answer (the model name comes from the `GROQ_MODEL` env var, default `openai/gpt-oss-20b`, since Groq retired the Llama 3 deployment this originally called). Streaming + you can delete docs without restarting.
+
+![Demo](docs/demo.gif)
+
+_Recorded locally in Dec 2026 against Groq using a one-page test PDF I generated for the demo. Needs a free Groq API key in `GROQ_API_KEY` to run the chat._
 
 ## Quick Start
 
@@ -39,7 +43,7 @@ Uploads go to `uploads/`. Open `http://localhost:7860` for the UI.
 | PDF Parsing | PyMuPDF (fitz) |
 | Embeddings | sentence-transformers (all-MiniLM-L6-v2) |
 | Vector DB | ChromaDB |
-| LLM | Groq (Llama 3 8B) |
+| LLM | Groq (`GROQ_MODEL`, default openai/gpt-oss-20b) |
 | Frontend | Static HTML/JavaScript, served by FastAPI |
 | API | FastAPI + SSE streaming |
 

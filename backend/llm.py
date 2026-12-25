@@ -32,7 +32,7 @@ def ask_groq(query: str, context: str) -> str:
 
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
             messages=messages,
             temperature=0.3,
             max_tokens=1024,
@@ -58,7 +58,7 @@ async def ask_groq_stream(query: str, context: str) -> AsyncGenerator[str, None]
 
     try:
         stream = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
             messages=messages,
             temperature=0.3,
             max_tokens=1024,
